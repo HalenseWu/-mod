@@ -159,8 +159,8 @@
 |---|---|---|
 | `LongYin_SouthExpansion_v3.13.4_Portable.zip` | **玩家下载这个**：完整通用移植包，自带全部前置 | 约 322 MiB |
 | `LongYin_SouthExpansion_v3.13.4_Portable.zip.sha256` | 移植包 SHA-256 校验 | 约 120 B |
-| `LongYin_Source_Assets_v3.13.4.zip` | 源码构建所需的 174 MB 地图底图等素材 | 约 180 MiB |
-| `LongYin_v3.13.4_Intro_1080p.mp4` | 5 分 40 秒介绍视频（1080p / 中文字幕 / 原创配乐） | 见 Release |
+| `LongYin_Source_Assets_v3.13.4.zip` | 源码构建所需的 174 MB 地图底图等素材 | 177.3 MiB |
+| `LongYin_v3.13.4_Intro_1080p.mp4` | 5 分 40 秒介绍视频（1080p / 中文字幕 / 原创配乐） | 207.4 MiB |
 
 移植包 SHA-256（v3.13.4）：
 
@@ -401,7 +401,7 @@ WuMing 0.3.6              6 文件 / 2,586,112 字节
 
 ## 九、介绍视频
 
-- **文件**：`LongYin_v3.13.4_Intro_1080p.mp4`，见 Releases 附件；时长 **5 分 40 秒**，1920×1080 / 30 fps / H.264 + AAC，硬字幕 + 原创配乐。
+- **文件**：`LongYin_v3.13.4_Intro_1080p.mp4`，见 Releases 附件；时长 **5 分 40 秒**，1920×1080 / 30 fps / H.264 + AAC，硬字幕 + 原创配乐；大小 **207.4 MiB**（217,511,419 字节），SHA-256 `20900459179107F63EC696E2E45F72D7B8B028D1AFB8892ABA182F7D8F7F0187`。
 - **封面**：[video/cover.jpg](video/cover.jpg)
 - **旁白脚本**：[video/旁白脚本.md](video/旁白脚本.md)
 - **B 站发布文案**（标题、简介、标签、置顶评论、章节时间轴）：[video/bilibili_发布文案.md](video/bilibili_发布文案.md)

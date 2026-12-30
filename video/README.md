@@ -2,7 +2,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| 成片文件 | `LongYin_v3.13.4_Intro_1080p.mp4`（见 GitHub Releases 附件） |
+| 成片文件 | `LongYin_v3.13.4_Intro_1080p.mp4`（见 GitHub Releases 附件；207.4 MiB，SHA-256 `20900459179107F63EC696E2E45F72D7B8B028D1AFB8892ABA182F7D8F7F0187`） |
 | 时长 | 约 **5 分 40 秒**（339.93 秒；< 6 分钟） |
 | 规格 | 1920×1080 / 30 fps / H.264 High / yuv420p / BT.709 / AAC 192 kbps / 48 kHz 立体声 |
 | 字幕 | 中文硬字幕（微软雅黑 46px，89 条）；另附 [subtitles_zh.srt](subtitles_zh.srt) |

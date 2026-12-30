@@ -144,6 +144,7 @@ Releases（完整移植包 / 源码 / 视频）：https://github.com/HalenseWu/-
 
 | 项目 | 值 |
 |---|---|
+| 文件 | `LongYin_v3.13.4_Intro_1080p.mp4`，207.4 MiB（217,511,419 字节），SHA-256 `20900459179107F63EC696E2E45F72D7B8B028D1AFB8892ABA182F7D8F7F0187` |
 | 时长 | 约 5 分 40 秒（339.93 秒；上限要求 < 6 分钟） |
 | 画面 | 1920×1080，30 fps，H.264 High，yuv420p，BT.709 |
 | 音频 | AAC-LC 192 kbps，48 kHz，立体声，约 -15.3 LUFS |
