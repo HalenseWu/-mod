@@ -1,0 +1,49 @@
+# 构建产物
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# 游戏运行/安装产物（不提交）
+MelonLoader/
+Mods/
+UserLibs/
+WuMing/
+SeqHeroes/
+Runtime/
+UserData/
+Plugins/
+Payload/
+Optional/
+LongYin_ModBackup_*/
+*.log
+
+# 大文件 / 发布附件（放 Releases，不进 Git 历史）
+*.zip
+*.mp4
+*.wav
+*.mp3
+*.webm
+*.7z
+*.rar
+*.exe
+*.dll
+*.bin
+
+# 但源码需要这些资源：
+!tools/DragonMapExpansionNext/Assets/sea_mask.bin
+!tools/DragonMapExpansionNext/Assets/*.png
+!assets/**/*.png
+!assets/**/*.jpg
+!video/*.jpg
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python / 临时
+__pycache__/
+*.pyc
+analysis/video_work/TTS_CACHE/

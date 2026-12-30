@@ -1,0 +1,49 @@
+南境扩展地图 · 完整通用移植包 v3.13.4 文件清单
+============================================================
+
+根目录：
+  Install.ps1                              50,680 字节
+  package.json                              3,243 字节
+  PAYLOAD_SHA256.csv                      183,424 字节
+  PortableCommon.ps1                       11,312 字节
+  README_先读.txt                            13,061 字节
+  Uninstall.ps1                             6,640 字节
+  Verify_Payload.ps1                        3,739 字节
+  使用与兼容性说明.md                              18,029 字节
+  校验移植包.bat                                   273 字节
+  一键安装_南境扩展.bat                               416 字节
+  一键卸载_南境扩展.bat                               385 字节
+  移植说明_v3.13.4.txt                         20,377 字节
+
+Payload\ 组件统计（逐文件 SHA-256 见根目录 PAYLOAD_SHA256.csv）：
+  Payload\MelonLoader    315 文件 /    122,629,910 字节
+  Payload\Mods             4 文件 /    189,054,976 字节
+  Payload\UserLibs         3 文件 /        515,072 字节
+  Payload\Runtime        229 文件 /     71,846,383 字节
+  Payload\WuMing         671 文件 /     71,340,166 字节
+  Payload\SeqHeroes        4 文件 /      3,987,269 字节
+  Payload\UserData         4 文件 /          5,605 字节
+  Payload\steam_appid.txt        1 文件 /              7 字节
+  Payload\version.dll            1 文件 /      7,700,992 字节
+
+Optional\ 3 文件 / 30,616 字节
+Payload\ 1232 文件 / 467,080,380 字节（约 445.4 MiB）
+PAYLOAD_SHA256.csv 共 1235 行（Payload + Optional，合计 467,110,996 字节）
+
+关键文件：
+  Payload\Mods\DragonMapExpansion.dll   v3.13.4  186,983,936 字节
+    SHA-256 4BC35B1A415691E08F6AE8E0B5AF7D6F1E0934C40985F1FF9A2DD424D97637BC
+  Payload\WuMing\Mods\Mod_7A11\mod.json  version 3.13.4
+  Payload\MelonLoader\net6\MelonLoader.dll  0.7.4.2596
+  Payload\Runtime\dotnet\dotnet.exe  .NET 6.0.8 便携运行时入口
+
+Docs\ 内容：
+  Docs\DragonMapExpansion_v3.13.0_更新说明.md
+  Docs\DragonMapExpansion_v3.13.1_修复说明.md
+  Docs\DragonMapExpansion_v3.13.2_修复说明.md
+  Docs\DragonMapExpansion_v3.13.3_修复说明.md
+  Docs\DragonMapExpansion_v3.13.4_修复说明.md
+  Docs\v3.13.0_运行时验证摘要.txt
+  Docs\v3.13.4_便携包验证摘要.txt
+  Docs\地图说明\南境扩展地图示意图.png
+  Docs\地图说明\南境扩展地图完整说明.md

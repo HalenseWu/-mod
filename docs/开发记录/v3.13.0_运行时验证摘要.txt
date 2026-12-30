@@ -1,0 +1,86 @@
+DragonMapExpansion v3.13.0 运行时验证摘要
+========================================
+时间：2026-12-30 03:09–03:43（Asia/Shanghai）
+环境：隔离副本 F:\LongYin_TestTask；存档 SaveSlot11 为正式 SaveSlot1 副本；正式 SaveSlot1 全程未改（mtime 2026/12/29 22:24:49）
+正式安装：Mods\DragonMapExpansion.dll = 186,963,968 B, SHA-256 D62365201E608494FB7825E0125CDE753F33FC9B41BEAAA28AE43EF9F7F9BF94；Mod_7A11\mod.json = 3.13.0
+安装前备份：LongYin_ModBackup_v3.13.0_20261230_034321（原 v3.12.0 DLL = B8E26C75190360B192BC71DF9A4BF573DD939C1EF502A6D3D75B5F132CD0ACAC）
+证据目录：analysis\v313_evidence\
+
+一、通过项（实机/探针）
+1. 启动：DragonMapExpansion v3.13.0；南楚帝位法理守卫已安装 4/4 + ForceData.SetLeader 兜底；definitions ready: plots=63 missions=7 base=591000。
+2. 熊雏间章：590007 自动给；591082 显示；13 页含“主角中箭中毒→熊雏救→熊雏负伤→主角反救”；xiongchu bond done year=24；奖励 800 两/10 声望；590008 随即挂上。
+3. 三年门槛：贺州 21-10 完成；24-09 无 590008/无朝议；24-10 自动给 590008 + north_oath。
+4. 受命与暂缓：受命→started=1、route=nanzheng、seed=248919；oath 选暂缓（ChangePlotDataBase→591084）→hold=1/area=117/started=0；原地不弹；离开 117 后 hold=0；回 117 再弹。城下暂缓同理，不写 fought/city/奖励。
+5. 会战名单：owner + 最近二派（不按 taken/fought 过滤）；50% 抽至多 3 个未出战未攻占援军。
+   例：江陵 8 [11,25,9]；杭州 1 [0,22,6]+[3,20,26]；幽州 4 [5,27,13]+[3,23,29]；晋阳 5 [10,29,4]+[15,18,24]；京城 0 [4,3,10]+[7,19,21]（run2）。
+6. 锁定/防 SL：江陵暂缓前后 fixed/extra/roll/atk/def/outcome 完全一致；重载城下页只重播，不重掷。
+7. 六城门禁：captured=5（构造）进京无 north_siege locked: area=0；恢复第 6 城 captured 后立即锁定并开战。
+8. 占城+村镇：江陵 8 owner 11→31291，云梦乡 29→31291；原主 ownAreas 3→1，总坛保留；京城下后河内乡 20、朱仙镇 61 归南楚；其余传檄城同。
+9. 转属范围：areaAudit(id<79) 京城后 cities S/other=11/2、villages S/other=12/24、altars(type2) S/other=0/30；30 个总坛全部保留，30 个 force 主总坛均 S。
+10. 终局：north_done=1、nanzhu_nanbei_done=1、nanzhu_route=nanzheng、旧天赋 59901「南北归一」、旧奖励 8000 两/50 声望；590008 完成；无重复发放。
+11. 回退文本：skipped=1 时朝议页与京城结局页改用石防夏/名册回退文本，不出现“熊雏站在王台侧”；+6 关闭（同 seed 江陵 A 97→91）。
+12. 读档：城下页（reload2）、战报页（reload3）、京城战报页（reload4）均可重播；京城战报关闭前 nanbei_done=0/north_done=0/talent=null/rewarded=null，关闭后才置 1 并各发一次。
+13. 帝位守卫：UpgradeHeroForceLvPlot、ManageHeroForceLvPlot、ForceData.SetLeader 均被拦；denied=1、count 递增、leader=False、forceLeader=32001、无 plot；旧档已为掌门放行。
+14. 敌城入口：原生 PlayerQuickTravel("8") 到江陵 → 到达提示关闭后触发 north_siege；TeleportPlayerToArea(8,false) 同。
+15. 证据日志 mod 自身 ERROR/Exception=0；NullReference/Argument 异常=0。
+16. 最终定版 smoke（D62365…）：启动 v3.13.0、守卫 4/4+SetLeader、definitions ready；PlayerQuickTravel("8")→north_siege→攻占江陵 8→战报 ack 正常（evidence: final2_smoke_*.log）。
+17. 启动修复（2026-12-30 18:41）：正式目录直启（steam_appid.txt=3202030 + Loader.cfg force_offline_generation=true + 启动游戏_带Mod.bat/桌面快捷方式）成功加载 MelonLoader v0.7.4、DragonMapExpansion v3.13.0、守卫 4/4+SetLeader，进入 TitleScene（evidence: prod_direct_launch_1841_latest.log）。Steam 客户端启动路径实测 4 分钟不注入 MelonLoader，不要使用 Steam 开始按钮。
+
+二、未单独实机验证/边界
+- 不接原生战棋：会战为剧情结算（必破城，仅大胜/险胜）；无失败/退兵/四战术。
+- 不转 30 总坛/资源点/关系；不转 2 座非目标城与非目标村；多城 owner 未构造。
+- 熊雏为北伐前置（非后续）；自动 skip（真实死亡/离楚）、熊侣死亡后文本、dyn 占位、ID 冲突分支均写了代码但未构造复现。
+- 完整旧「由北向南」通关未重跑；旧四幕/旧 590006/旧奖励/天赋未改。
+- 启动注意：Steam 客户端启动时 MelonLoader 不注入（本机实测 4 分钟无 Latest.log/无 MelonLoader 模块）；请用桌面「龙胤立志传（Mod直启）」快捷方式或 `启动游戏_带Mod.bat` 直启。直启已实测加载 v3.13.0 与守卫 4/4。详见更新说明 §12。
+
+三、相关文档
+- 更新说明：交付\开发记录\DragonMapExpansion_v3.13.0_更新说明.md
+- 评审定稿：交付\剧情设计\南征北伐_评审与最终收敛.md
+- 设计草案：交付\剧情设计\南征北伐_剧情设计.md
+
+四、v3.13.1 补充（2026-12-30 19:43）
+- 问题：新存档快速旅行到南境后出城回到旧位置。
+- 根因：新游戏会话 BigMapController.areaIcons 仅 79 项（正式日志 18:48:16 areaIconsAtInit=79）；
+  快速旅行 TeleportPlayerToArea→MovePlayerIconToArea(areaID) 抛 KeyNotFoundException（19:13:50 等多处），
+  bigMapPos 未更新；出城按旧 bigMapPos 放回旧位置。
+- 修复：新增 CityPositionFixRuntime（3/3：MovePlayerIconToArea 缺图标兜底、PlayerEnterArea 后缀、
+  PlayerLeaveArea 前缀、Tick 补 QuickFocusOnSelf）；版本 3.13.1。
+- 验证：dropicon 79 模拟缺图标→qtravel 79→日志“areaIcons 缺少区域 79…兜底”→到静江→
+  leavearea→atArea=-1、bigMapPos=(-4880,-5645)、镜头 root=(48.8,56.45)；无 KeyNotFound。
+  另验证旧 bigMapPos 导致回旧位置及 enter/leave 校正；正常快速旅行/出城回归通过。
+- 正式：DLL SHA-256 69D03BB167C25F36ECC7768C6FB5EF07C9EA8E4FC575FC7129CA7F65947A520D；
+  启动日志 v3.13.1、守卫 3/3、TitleScene。详见 DragonMapExpansion_v3.13.1_修复说明.md。
+
+五、v3.13.2 补充（2026-12-30 20:14）
+- 问题：新开存档后大地图城市/门派/村镇/建筑/资源点图标全消失（v3.13.1 传送已正常）。
+- 根因：原版 StartNewGame 在 NewGameRuntime.Postfix 注入前就调用 InitBigMap，按原版 79 区域/10 客栈/130 资源点
+  建完图标；随后注入为 120 区域/21 客栈/260 资源点，但 areaIcons/innIcons/resourcePoints 未重建。
+  正式日志：19:48:48 injection finished areas=120 inns=21 resources=260；19:49:14 areaIconsAtInit=79；
+  11 家新客栈 go=MISSING。探针：新游戏 INITBIGMAP-PRE/POST 为 79/10/130，读档为 120/21/260。
+- 修复：新增 MapIconRepairRuntime；NewGameRuntime.Postfix 注入后检查并清理旧图标（Area×79/Inn×10/ResourcePoint×130），
+  再调用原生 InitBigMap 按 120/21/260 重建；MapRuntime.Tick 每帧兜底；版本 3.13.2。
+- 验证（隔离副本）：新开存档重建后 iconchildren Area=120/Inn=21/ResourcePoint=260（无重复节点），
+  MAPCOUNTS 120/21/260，MAPICONS missing=[]；31001..31011 客栈全部 controller=ok；qtravel 115→leavearea
+  到南海落位正确、无 KeyNotFound；城内 uiprobe 18 建筑按钮正常。用户 SaveSlot2 副本读档：areaIconsAtInit=120、
+  120/21/260、不触发重建；未改正式 SaveSlot1/SaveSlot2。
+- 正式：DLL SHA-256 3A7F91FF4E0E071AF42D34C134683D2FBA28F1B77F13E5C21E3D03ADC477D780（186,972,672 B）；
+  旧 v3.13.1 备份 LongYin_ModBackup_v3.13.1_20261230_2015。安装时正式进程 PID 38892 仍运行 v3.13.1，
+  需保存退出并重启后加载新 DLL。详见 DragonMapExpansion_v3.13.2_修复说明.md。
+
+六、v3.13.3 补充（2026-12-30 20:44）
+- 问题：v3.13.2 恢复图标后，用户发现南境城市功能全变、特殊港口与郢都传送消失。
+- 根因：19:49 新存档的 41 个南境区域运行时编号倒序（79=博白、83=十三行、115=南海、117=梧桐、119=静江），
+  旧档/设计为 79=静江、83=南海、117=郢都、118=雷州、119=博白。原因：新游戏恢复 41 个区域模板时
+  Dictionary 空闲槽位 LIFO 复用，WuMing InjectMissingAreas 枚举顺序反转。代码按设计编号写死，导致
+  港口（32205..32209）、章华台/澳港/暗网/崖山书院、郢都城/驿站/主城建筑、42 特殊人物、36 城市 NPC、
+  130 资源副本、区域连线/客栈附近列表全部错位。
+- 修复：新增 AreaOrderRuntime。新游戏在 RestoreAll 后把 41 个南境模板按静态 ID 升序放回 areaDataBase；
+  载入旧异常存档时按区域名一次性纠正：改回设计编号，搬回 13 个建筑/42 特殊人物/36 城市 NPC/130 资源副本，
+  重建区域连线与客栈附近列表，补郢都 117 城市身份与南楚主城，写迁移标记。旧档迁移后与旧正确档比对：
+  区域 connectAreaID/nearAreaID 差异 0、客栈 nearAreaID 差异 0、城市/村庄/门派列表一致、建筑全部正确。
+- 验证：v3.13.3 新开存档 79=静江…117=郢都，郢都 main-city 建筑 +18、8 商店、驿站 21、章华台 32104，
+  pin promoted to CityQuickTravel；正式 SaveSlot2 副本迁移后 13 建筑/人物/资源/连线全部正确；
+  迁移后存档二次读档不重复迁移，areaIconsAtInit=120、图标 120/21/260。
+- 正式：DLL SHA-256 F1DFB2A91591E6647DB299BC1C63EA294265278F3F3E2282C91484B40BC2BBE5（186,983,424 B）；
+  旧 v3.13.2 备份 LongYin_ModBackup_v3.13.2_20261230_2043。安装时正式进程 PID 35464 仍运行 v3.13.2，
+  需保存退出并重启；重启后读取 19:49 的 SaveSlot2 会自动迁移。详见 DragonMapExpansion_v3.13.3_修复说明.md。

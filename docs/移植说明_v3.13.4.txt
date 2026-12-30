@@ -1,0 +1,284 @@
+《龙胤立志传》南境扩展地图 · 完整通用移植包 移植说明 v3.13.4
+============================================================
+（纯文本；对应压缩包：南境扩展地图_完整通用移植包_v3.13.4.zip）
+发布：2026-12-30（Asia/Shanghai）
+适用游戏：LongYinLiZhiZhuan V1.1.3f0（Steam AppID 3202030）
+随包框架：MelonLoader 0.7.4 + 无名工坊 WuMing 0.3.6 + .NET 6.0.8 便携运行时
+核心版本：DragonMapExpansion v3.13.4 / Mod_7A11 v3.13.4
+
+一、这一版解决什么
+------------------
+v3.13.4 本身只修一个兼容性问题：
+  · 目标电脑若已装“白云天战斗小人+动态立绘”皮肤 Mod（Mods\SeqHeroBattle.dll +
+    SeqHeroes\BaiYunTian + WuMing\Mods\Mod_51B7A001），旧版本包内置的 SeqHero 运行时
+    会与这个独立框架同时启动，两边都扫描 SeqHeroes、都注册 BaiYunTian + XiongChu、
+    都做 Harmony 挂接，存在重复注册/互相覆盖风险。
+  · 现在：本包检测到 Mods\SeqHeroBattle.dll 时，内置的熊雏战斗小人运行时自动停用，
+    由独立框架统一加载 SeqHeroes（同时加载 BaiYunTian 与 XiongChu）。本包只保留
+    地图/剧情/经济/立绘覆盖（人物 32032），不再碰战斗小人挂接。
+  · 若独立 SeqHeroBattle.dll 很旧/损坏导致熊雏战斗画面异常：把该 DLL 移入备份，
+    本包内置运行时就会接管（BaiYunTian 资源仍在 SeqHeroes，也会被一并加载）。
+
+同时，这一版把“移植包”升级为“完整通用移植包”：
+  · 旧包只有本 Mod 核心，要求目标电脑已装无名工坊 0.3.6 + MelonLoader 0.7.4；
+    新包把 MelonLoader 0.7.4、WuMing 0.3.6、.NET 6.0.8 便携运行时全部打包。
+  · 新增一键安装/卸载/校验脚本，自动找游戏、校验完整性、校验游戏版本、
+    自动检测已有 Mod 并给出兼容/冲突提示、自动备份、自动写直启脚本与桌面快捷方式。
+  · 显式解决“Steam 库开始按钮不注入 MelonLoader”：安装器创建桌面快捷方式指向
+    游戏目录的 启动游戏_带Mod.bat，从游戏目录直启 exe 并设置 DOTNET_ROOT。
+
+v3.13.4 保留 v3.13.0 / 3.13.1 / 3.13.2 / 3.13.3 的全部内容：
+  · v3.13.0：南征北伐主线、熊雏间章「雏凤于野」、南楚帝位法理守卫、42 名南楚特殊
+    人物、13 个 mod 建筑（5 港口/灵渠/书院/运河/章华台/澳港/暗网/崖山书院）、
+    南楚功法、熊雏水墨脸、主角外观兜底等。
+  · v3.13.1：新存档快速旅行到南境后出城回旧位置的修复。
+  · v3.13.2：新开存档后大地图城市/门派/村镇/建筑/资源点图标全部缺失的修复。
+  · v3.13.3：南境 41 区运行时编号倒序导致港口/郢都驿站/章华台/人物/资源副本
+    落到错城市的修复；新游戏固定设计编号（79=静江 … 83=南海 … 117=郢都 118=雷州
+    119=博白）；旧异常存档载入时按城市名自动纠正，不需要重开档。
+    本轮移植包制作时另补：迁移后顺带规范 cityAreaID/villageAreaID/forceAreaID
+    列表顺序（郢都 117 仍排在 cityAreaID 末尾），避免迁移档的顺序差异。
+
+二、包内组件与校验值
+--------------------
+【核心】
+  Mods\DragonMapExpansion.dll
+    186,983,936 字节
+    SHA-256 4BC35B1A415691E08F6AE8E0B5AF7D6F1E0934C40985F1FF9A2DD424D97637BC
+  WuMing\Mods\Mod_7A11\                 663 文件 / 71,336,468 字节（不含 manifest.ini）
+    mod.json version = 3.13.4；地图/图标/立绘/衣冠数据与 v3.13.3 相同
+  WuMing\Mods\Mod_995893F6\             8 文件 / 3,698 字节（不含 manifest.ini）
+    areaDataBase / buildingAreaLimitDataBase / kungfuSkillDataBase /
+    WorldEventDataBase / WorldEventEventMeta / WorldEventPlotContent / WorldEventPlotMeta
+  SeqHeroes\XiongChu\                   4 文件 / 3,987,269 字节
+  Payload\UserData\                     4 文件 / 5,605 字节（Loader.cfg / WuMing.cfg / WuMingRes.cfg /
+                                        MelonPreferences.cfg 模板，默认开启扩展地图开关）
+  Payload\steam_appid.txt               7 字节（3202030）
+
+【随包框架：目标电脑无需预装】
+  MelonLoader 0.7.4（315 文件 / 122,629,910 字节；不含 Documentation、Logs、Latest.log）
+    MelonLoader\net6\MelonLoader.dll 文件版本 0.7.4.2596
+    含 net6 / net472 / net35 / Dependencies / Il2CppAssemblies（本游戏 V1.1.3f0 生成）
+  version.dll                          7,700,992 字节
+    SHA-256 9D73FB4514168BCD1791AA3A973BB90E1E3E3196CD566C75782DD5BAC51A931B
+  .NET 6.0.8 便携运行时（Runtime\dotnet，229 文件 / 71,846,383 字节）
+    dotnet.exe + LICENSE.txt + ThirdPartyNotices.txt + host\fxr\6.0.8 +
+    shared\Microsoft.NETCore.App\6.0.8（另带 host\fxr\8.0.3 以匹配 MelonLoader 引导）
+    仅在目标电脑没有系统 .NET 6 或加 -InstallRuntime 时安装到 游戏目录\Runtime\dotnet；
+    启动脚本设置 DOTNET_ROOT / DOTNET_ROOT_X64 / DOTNET_MULTILEVEL_LOOKUP=0。
+  无名工坊 WuMing 0.3.6（6 文件 / 2,586,112 字节）：
+    Mods\WuMing.dll                     1,514,496  B414D2D65FCAFE8F09F4E5489D0A5512B315CCBD7695BAD0C0E004CB2DA26382
+    Mods\WuMingConsole.dll                136,192  CE38F82368A461DE08868C08FDFE776934C4AFA2E1A1AEEDC60910F4809F29AA
+    Mods\WuMingResourceManager.dll        420,352  F272B9307E57C9D4F327074937F870CECF462F7EDC483DE895613ECC2DC2BBD0
+    UserLibs\WuMingCore.dll                30,208  7E627819531443D7EEAA4248B4FED5920C1168F5E77130396A5731EAF87A64B5
+    UserLibs\WuMingGameData.dll           379,904  87E9475994A7F4FA1C0489862C9615E01C97048101AE75F63F0883A515C2F0CF
+    UserLibs\WuMingMedia.dll              104,960  907055A19D7C5D358485A63B033578004C78C419AC9FE261AEA4275CB04FB61F
+
+【可选组件（Optional\，3 文件 / 30,616 字节）】
+  Optional\Mods\DragonEvilRemover.dll   17,920 字节（恶名清除器 1.3.0，需 Mod_7A12）
+    SHA-256 90AD1E98A75CBA965DEBD9C974C9E5173A462210B549A0CFBA715B07E4A556F4
+  Optional\Mods\DragonParallelBuild.dll 12,288 字节（建筑并行升级）
+    SHA-256 BB057A18172B647F46CFB4E014099AEDD63AF377059BF845387AE7ED71E63A75
+  Optional\WuMing\Mods\Mod_7A12\mod.json 408 字节（恶名清除器注册，默认启用）
+    SHA-256 01432A09833D6EC86EEB7CF97526CCAF2FA84EDAEFE90F36506B97972382D4A7
+
+【载荷总量】
+  PAYLOAD_SHA256.csv 覆盖 Payload\ 1232 文件 + Optional\ 3 文件 = 1235 行，
+  共 467,110,996 字节（约 445.5 MiB）；安装前逐个校验大小+SHA-256。
+  压缩包本身约 337 MB（约 322 MiB；以实际构建结果为准，SHA-256 见交付目录 .sha256 文件）。
+
+三、一键安装
+------------
+1. 退出游戏（任务管理器中不能有 LongYinLiZhiZhuan.exe）。
+2. 把 zip 完整解压到任意目录（不要直接在压缩包里运行）。
+3. 双击「一键安装_南境扩展.bat」。交互默认值：
+     - 找到唯一游戏目录 → 直接使用；多个 → 列出让你选序号；
+     - 有注意/冲突提示 → 默认继续（会先说明）；
+     - 可选增强组件 → 默认安装；
+     - 装完是否立即启动并验证 → 默认是。
+4. 安装器执行顺序：
+     校验包完整性 → 找游戏 → 检查是否运行中 → 校验 GameAssembly.dll
+     → 检测 MelonLoader/version.dll/.NET/WuMing/皮肤 Mod/LongYinCustomSpeHeroData/
+       其他 Mod/重复 DLL/探针/数据重叠/Loader.cfg/steam_appid/旧启动脚本
+     → 输出检测结论与安装计划 → 备份 → 安装 → 合并注册表 → 写直启脚本/快捷方式
+     → 写 install_state.json 与 安装检测报告.txt → 可选启动并等 Latest.log 验证。
+5. 安装完成后的启动方式：桌面「龙胤立志传（Mod直启）」或 游戏目录\启动游戏_带Mod.bat。
+   不要用 Steam 库的开始按钮（可能不注入 MelonLoader；便携 .NET 也不会被 Steam 按钮加载）。
+
+四、自动检测与兼容策略
+----------------------
+（完整场景表见 使用与兼容性说明.md；这里列处理原则）
+  · 已有同版本框架 → 保留；缺失 → 装随包；版本不同/不完整 → 提示，
+    默认以随包版本覆盖（WuMing 默认覆盖；MelonLoader 默认保留并提示），全部先备份。
+  · 白云天皮肤 Mod（SeqHeroBattle.dll + BaiYunTian + Mod_51B7A001）→ 全部保留；
+    内置 SeqHero 运行时自动停用；立绘 51 与本包 32032 不重叠。
+  · LongYinCustomSpeHeroData → 保留不删；标[注意]提示特殊人物/立绘潜在冲突；
+    若目录存在但找不到对应 DLL，会提示可能未生效。
+  · 其他 WuMing Mod → 逐个读取 mod.json 与 GameData\*.csv：
+      同名 areaDataBase.csv / kungfuSkillDataBase.csv / WorldEvent*/buildingAreaLimit 等
+      → [冲突风险]，列文件名，不自动删除/禁用，建议先在无名工坊禁用排查；
+      仅 HeroGraphicOverride.csv 且人物 ID 不重叠 → [信息] 可共存；
+      仅 ID 重叠 → [冲突风险]。
+  · 其他 Melon Mod / Plugins / UserLibs / SeqHeroes → 列出、保留。
+  · 重复 DragonMapExpansion*.dll、Mods\MapV27Probe.dll → 移入本次备份。
+  · mods_info.json / mods_order.json → 备份后合并：Mod_995893F6、Mod_7A11 启用并排在前面；
+    其他 Mod 条目/启用状态保留；Mod_7A12 仅在安装可选组件时启用/追加。
+  · 自有 Mod 的 manifest.ini → 移除，让 WuMing 重扫；其他 Mod 的 manifest 不动。
+  · Loader.cfg → 只改 disable=false、force_offline_generation=true、
+    hostfxr_path_override=""；其余保留。steam_appid.txt → 3202030（原文件备份）。
+  · MelonPreferences.cfg → 备份后只改 [DragonMapExpansionMode] ExpandedMapEnabled=true、
+    [DragonMapExpansion] Enabled=true；若不存在就写入随包模板。这就是主菜单右侧的
+    「扩展地图」开关：开启后新建角色才接入南境扩展；读已有南境存档会自动开启。
+    不开启时标题画面可能临时禁用 Mod_7A11（读到南境存档会自动恢复并启用）。
+  · 启动脚本/启动说明/同名桌面快捷方式 → 备份后替换/重建。
+
+五、卸载/回滚
+-------------
+推荐：关闭游戏，双击「一键卸载_南境扩展.bat」，选择这次安装的备份目录。
+  卸载器会按备份里的 install_state.json：
+    - 删除本次新增的 created 项（如 MelonLoader、WuMing 缺失文件、Runtime、Mod_7A11 等）；
+    - 恢复本次替换的 replaced 项（旧 DLL、旧 Mod_7A11、mods_info/order、Loader.cfg、
+      steam_appid、旧启动脚本等）；
+    - 恢复/删除桌面快捷方式；
+    - 写 卸载报告.txt。
+  不会删除存档、LongYinCustomSpeHeroData、白云天皮肤 Mod 等第三方内容
+  （除非它们恰好是本次安装替换/新增的目标，如旧版本包文件）。
+
+手动回滚：备份目录保留原相对路径结构：
+  LongYin_ModBackup_完整移植_v3.13.4_<时间>\
+      install_state.json、安装检测报告.txt，以及 replaced 项的相对路径副本
+      （如 Mods\DragonMapExpansion.dll、WuMing\Mods\Mod_7A11\...、UserData\Loader.cfg 等）
+  把对应文件/目录复制回游戏根目录即可恢复安装前状态；
+  created 项如需清理，按 install_state.json 的 created 列表删除。
+  提示：备份目录含旧 DLL/旧 Mod_7A11（每次约 70-260MB）；确认新版本稳定后可手动
+  删除较早的 LongYin_ModBackup_完整移植_v* 目录，不影响游戏运行。
+
+六、验证与日志
+--------------
+启动后打开 游戏目录\MelonLoader\Latest.log：
+  1) DragonMapExpansion v3.13.4
+  2) 无名工坊 / WuMing 正常加载（Mod_7A11 资源约 1014-1015、合并图形约 502；
+     首次重扫可能略有差异，稳定后应一致）
+  3) SeqHero：
+     - 无独立 SeqHeroBattle.dll：
+         [SeqHero] SeqHeroBattle v1.0.0 initialized ... heroes=1 [XiongChu(熊雏)]
+     - 有独立 SeqHeroBattle.dll：
+         [DragonMapExpansion] [SeqHero] 检测到独立 SeqHeroBattle.dll（如白云天皮肤 Mod）...
+         然后由独立框架输出 heroes=2 [BaiYunTian(白云天), XiongChu(熊雏)]
+     不再出现两套运行时都注册 XiongChu/BaiYunTian 的重复日志。
+  4) 读旧异常倒序档时：
+       v3.13.3 检测到南境区域运行时编号倒序...
+       v3.13.3 南境区域编号自动纠正完成：79=静江 80=贺州 ... 117=郢都 ...
+       郢都 main-city building set added=18 ... teleport=21(驿站)
+       city services 郢都 id=117 ... shops=8 ...
+     新开档则出现 v3.13.3 new-game areaDataBase order normalized，
+     且大地图图标 120 区域 / 21 客栈 / 260 资源点。
+     还可在日志确认扩展地图开关：`[DragonMapGate] mode entry=ExpandedMapEnabled default/current=True`。
+  5) 标题/进档过程中无新增 ERROR/Exception。
+  6) 便携运行时确认（若使用随包 .NET）：
+       Latest.log 开头 [MelonLoader.Bootstrap] Using HostFXR Path:
+       游戏目录\Runtime\dotnet\host\fxr\8.0.3\hostfxr.dll
+  7) 若存在独立皮肤 Mod：Mod_51B7A001 资源正常加载（4 个资源），无重复 Mod 报错。
+
+七、手动安装（仅在 PowerShell 被执行策略/杀软拦截时）
+----------------------------------------------------
+如果一键 bat 无法运行，可手动：
+  1) 退出游戏。
+  2) 备份 游戏目录\Mods\DragonMapExpansion.dll、WuMing\Mods\Mod_7A11、
+     Mod_995893F6、SeqHeroes\XiongChu、WuMing\Mods\mods_info.json、mods_order.json、
+     UserData\Loader.cfg、steam_appid.txt、启动游戏_带Mod.bat（如存在）。
+  3) 复制（覆盖）：
+       Payload\MelonLoader\            → 游戏目录\MelonLoader\        （若游戏无 MelonLoader）
+       Payload\version.dll             → 游戏目录\version.dll         （若游戏无 version.dll）
+       Payload\Mods\DragonMapExpansion.dll → 游戏目录\Mods\
+       Payload\WuMing\Mods\Mod_7A11\   → 游戏目录\WuMing\Mods\Mod_7A11\
+       Payload\WuMing\Mods\Mod_995893F6\ → 游戏目录\WuMing\Mods\Mod_995893F6\
+       Payload\SeqHeroes\XiongChu\     → 游戏目录\SeqHeroes\XiongChu\
+       Payload\Mods\WuMing*.dll        → 游戏目录\Mods\       （没有 WuMing 时）
+       Payload\UserLibs\WuMing*.dll    → 游戏目录\UserLibs\   （没有 WuMing 时）
+       Payload\UserData\WuMing.cfg / WuMingRes.cfg → 游戏目录\UserData\（缺失时）
+       Payload\Runtime\dotnet\         → 游戏目录\Runtime\dotnet\（没有系统 .NET 6 时）
+       Payload\steam_appid.txt         → 游戏目录\steam_appid.txt
+  4) 改 UserData\Loader.cfg：disable=false、force_offline_generation=true、
+     hostfxr_path_override=""（没有该文件就用 Payload\UserData\Loader.cfg）。
+     同时确保 UserData\MelonPreferences.cfg 中 [DragonMapExpansionMode] ExpandedMapEnabled=true
+     与 [DragonMapExpansion] Enabled=true（没有该文件就复制 Payload\UserData\MelonPreferences.cfg）。
+  5) 把 启动脚本 复制到游戏目录命名为 启动游戏_带Mod.bat（内容见下），删除
+     游戏目录\WuMing\Mods\Mod_7A11\manifest.ini 与 Mod_995893F6\manifest.ini。
+     启动脚本内容：
+       @echo off
+       setlocal
+       cd /d "%~dp0"
+       if not exist "steam_appid.txt" echo 3202030>steam_appid.txt
+       if exist "%~dp0Runtime\dotnet\dotnet.exe" (
+         set "DOTNET_ROOT=%~dp0Runtime\dotnet"
+         set "DOTNET_ROOT_X64=%~dp0Runtime\dotnet"
+         set "DOTNET_MULTILEVEL_LOOKUP=0"
+       )
+       start "" "%~dp0LongYinLiZhiZhuan.exe"
+       endlocal
+  6) 改 WuMing\Mods\mods_info.json：加入 Mod_995893F6、Mod_7A11 且 Enabled=true；
+     mods_order.json：把 Mod_995893F6、Mod_7A11 排在前两位（其余保留）。
+     不会手改时可参考安装后的 install_state.json 与备份里的原文件。
+  7) 用 启动游戏_带Mod.bat 启动，按第六节核对日志。
+
+  注：手动安装不会自动做冲突检测/完整备份/快捷方式；能用一键安装时优先用一键。
+
+八、参数（给高级用户/自动化）
+----------------------------
+  Install.ps1:
+    -GameDir <路径>          指定游戏目录（含 LongYinLiZhiZhuan.exe）
+    -Yes                     非交互：接受默认（不装可选组件、不自动启动）
+    -DryRun                  只检测/打印计划，不修改任何文件
+    -WithOptional            安装可选组件（恶名清除器+建筑并行升级）
+    -NoLaunch                安装后不询问/不启动
+    -NoShortcut              不创建桌面快捷方式
+    -InstallRuntime          即使系统有 .NET 6 也用随包便携运行时
+    -ReplaceMelonLoader      用随包覆盖不同的 MelonLoader（先备份）
+    -ReplaceWuMing           强制用随包 WuMing 0.3.6 覆盖（先备份）
+    -KeepWuMing              保留现有不同版本/不完整的 WuMing
+    -ForceVersionMismatch    游戏 GameAssembly.dll 哈希不符也继续（不保证）
+    -SkipIntegrity           跳过包完整性校验（不建议）
+    -ShortcutName <名称>     自定义桌面快捷方式名（默认 龙胤立志传（Mod直启））
+  Uninstall.ps1:
+    -GameDir <路径> -BackupDir <备份目录> -Yes -NoShortcut
+  退出码：Install 0=成功，1=失败/取消，3=游戏版本不符中止。
+
+九、已知限制与未验证边界
+------------------------
+  · 只针对 V1.1.3f0 制作；游戏更新后 GameAssembly.dll 哈希变化，安装器默认中止。
+  · 没有在真实的其他电脑上逐台测试；验证在隔离测试副本 F:\LongYin_TestTask 完成，
+    覆盖：干净游戏（先移走全部框架/Mod/配置/UserData）一键安装、已有 WuMing 复用、
+    白云天皮肤 Mod 共存并读 120 区域旧档、便携 .NET 运行时被实际使用、
+    MelonPreferences 自动写入/开启、LongYinCustomSpeHeroData 检测、
+    重复 DLL/探针移出、可选组件、卸载恢复、二次安装、最终 zip 解压后安装等
+    （详见 Docs\v3.13.4_便携包验证摘要.txt）。
+  · 不同电脑的杀毒软件（可能隔离 version.dll / MelonLoader / dotnet.exe）、
+    Windows 权限、Steam 库路径、Windows 版本仍可能带来问题；遇到时按 README 排查。
+  · 其他第三方 Mod 的兼容性无法穷尽；安装器只按已知文件名/数据文件/立绘 ID 提示，
+    不能保证所有组合；[冲突风险] 项请先在无名工坊禁用排查。
+  · 白云天皮肤 Mod 的“实际战斗画面”未逐场实测；已实测两套运行时不再重复注册、
+    由独立框架接管、Mod_51B7A001 加载正常。如画面异常，移走 SeqHeroBattle.dll
+    让本包内置运行时接管。
+  · LongYinCustomSpeHeroData 的 232MB 数据/立绘未在本轮逐项兼容验证；只做了检测、
+    保留与风险提示。如实际冲突，请移出或禁用。
+  · 便携 .NET 只含 Microsoft.NETCore.App 6.0.8 + hostfxr；不含 WindowsDesktop/
+    AspNetCore（当前 MelonLoader/WuMing 不需要）。
+  · 首次启动可能较慢（Il2Cpp 装配）；若启动超过 1-2 分钟无反应，看 Latest.log。
+  · 卸载依赖 install_state.json；手动删除该文件后只能按目录手动恢复。
+
+十、随包文档
+------------
+  README_先读.txt                         快速上手（推荐先读）
+  移植说明_v3.13.4.txt                    本文件
+  使用与兼容性说明.md                     检测/冲突场景/限制的完整说明
+  Docs\DragonMapExpansion_v3.13.4_修复说明.md   v3.13.4 + 完整移植包开发记录
+  Docs\DragonMapExpansion_v3.13.3_修复说明.md   区域编号倒序修复（含实测数据）
+  Docs\DragonMapExpansion_v3.13.2_修复说明.md   新档图标缺失修复
+  Docs\DragonMapExpansion_v3.13.1_修复说明.md   新档快速旅行修复
+  Docs\DragonMapExpansion_v3.13.0_更新说明.md   v3.13.0 内容
+  Docs\v3.13.0_运行时验证摘要.txt              运行时验证数据
+  Docs\v3.13.4_便携包验证摘要.txt              本次完整移植包在隔离副本的验证记录
+  Docs\地图说明\南境扩展地图完整说明.md         地图/区域/剧情/玩法说明
+  Docs\地图说明\通用移植包文件清单.md           包内文件清单（v3.12.0 版，供参考）
+  Docs\地图说明\南境扩展地图示意图.png

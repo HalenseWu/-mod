@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>DragonMapExpansion</AssemblyName>
+    <RootNamespace>DragonMapExpansion</RootNamespace>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <DebugType>none</DebugType>
+    <NoWarn>$(NoWarn);MSB3270;MSB3277;CS1701;CS1702</NoWarn>
+    <GameDir Condition="'$(GameDir)' == ''">F:\SteamLibrary\steamapps\common\LongYinLiZhiZhuan</GameDir>
+    <MlDir>$(GameDir)\MelonLoader</MlDir>
+    <AsmDir>$(MlDir)\Il2CppAssemblies</AsmDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MelonLoader"><HintPath>$(MlDir)\net6\MelonLoader.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(MlDir)\net6\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(MlDir)\net6\Il2CppInterop.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>$(AsmDir)\Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2Cppspine-unity"><HintPath>$(AsmDir)\Il2Cppspine-unity.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2Cppspine-csharp"><HintPath>$(AsmDir)\Il2Cppspine-csharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2Cppmscorlib"><HintPath>$(AsmDir)\Il2Cppmscorlib.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(AsmDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.ImageConversionModule"><HintPath>$(AsmDir)\UnityEngine.ImageConversionModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(AsmDir)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(AsmDir)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(AsmDir)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(AsmDir)\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.PhysicsModule"><HintPath>$(AsmDir)\UnityEngine.PhysicsModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(AsmDir)\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\south_extension.png" LogicalName="DragonMapExpansion.Assets.south_extension.png" />
+    <EmbeddedResource Include="Assets\sea_mask.bin" LogicalName="DragonMapExpansion.Assets.sea_mask.bin" />
+    <EmbeddedResource Include="Assets\quicktravel_south_extension.png" LogicalName="DragonMapExpansion.Assets.quicktravel_south_extension.png" />
+    <EmbeddedResource Include="Assets\faction_13hang_coin.png" LogicalName="DragonMapExpansion.Assets.faction_13hang_coin.png" />
+    <EmbeddedResource Include="Assets\faction_xueying_dagger.png" LogicalName="DragonMapExpansion.Assets.faction_xueying_dagger.png" />
+    <EmbeddedResource Include="Assets\faction_nanchu_phoenix.png" LogicalName="DragonMapExpansion.Assets.faction_nanchu_phoenix.png" />
+    <EmbeddedResource Include="Assets\ship_player.png" LogicalName="DragonMapExpansion.Assets.ship_player.png" />
+    <EmbeddedResource Include="Assets\ship_junk.png" LogicalName="DragonMapExpansion.Assets.ship_junk.png" />
+    <EmbeddedResource Include="Assets\ship_trader.png" LogicalName="DragonMapExpansion.Assets.ship_trader.png" />
+    <EmbeddedResource Include="Assets\ship_sampan.png" LogicalName="DragonMapExpansion.Assets.ship_sampan.png" />
+    <EmbeddedResource Include="Assets\xiongchu_ink\face.png" LogicalName="DragonMapExpansion.Assets.xiongchu_ink.face.png" />
+    <EmbeddedResource Include="Assets\xiongchu_ink\eye.png" LogicalName="DragonMapExpansion.Assets.xiongchu_ink.eye.png" />
+    <EmbeddedResource Include="Assets\xiongchu_ink\eyebrow.png" LogicalName="DragonMapExpansion.Assets.xiongchu_ink.eyebrow.png" />
+    <EmbeddedResource Include="Assets\xiongchu_ink\hair.png" LogicalName="DragonMapExpansion.Assets.xiongchu_ink.hair.png" />
+    <EmbeddedResource Include="Assets\xiongchu_ink\hairback.png" LogicalName="DragonMapExpansion.Assets.xiongchu_ink.hairback.png" />
+    <EmbeddedResource Include="Assets\xiongchu_ink\mouth.png" LogicalName="DragonMapExpansion.Assets.xiongchu_ink.mouth.png" />
+    <EmbeddedResource Include="Assets\xiongchu_ink\nose.png" LogicalName="DragonMapExpansion.Assets.xiongchu_ink.nose.png" />
+  </ItemGroup>
+</Project>
