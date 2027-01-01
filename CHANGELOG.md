@@ -37,6 +37,12 @@
 - 保留 v3.13.3 的区域编号排序与旧异常档迁移逻辑；迁移后规范 `villageAreaID / forceAreaID / cityAreaID` 顺序（郢都 117 仍排 `cityAreaID` 末尾）；
 - 安装器/卸载器/校验器的 Windows PowerShell 5.1 兼容性与中文编码修复。
 
+### 换机交接（2027-01-01）
+
+- 新增 [HANDOFF.md](HANDOFF.md)、[docs/handoff/](docs/handoff/)（换机开发说明、新电脑开工提示词、机器可读状态）；
+- Release 附件新增 `LongYin_DevHandoff_v3.13.4.zip`：源码、安装器/打包脚本、MapV27Probe 测试探针、v3.13.1–v3.13.4 关键证据、视频脚本、交接文档；
+- 旧 `2026-12-27` 的换机开发记录/新电脑开工提示词/移植包安装说明已标注为过时归档，不再作为操作依据。
+
 详见 [docs/开发记录/DragonMapExpansion_v3.13.4_修复说明.md](docs/开发记录/DragonMapExpansion_v3.13.4_修复说明.md) 与 [docs/开发记录/v3.13.4_便携包验证摘要.txt](docs/开发记录/v3.13.4_便携包验证摘要.txt)。
 
 ---

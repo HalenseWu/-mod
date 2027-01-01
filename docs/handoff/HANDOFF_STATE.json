@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "generatedAt": "2027-01-01T17:30:00+08:00",
+  "project": "《龙胤立志传》南境扩展地图 Mod",
+  "version": "3.13.4",
+  "modVersion": "3.13.4",
+  "mod7A11Version": "3.13.4",
+  "gameVersion": "V1.1.3f0",
+  "steamAppId": "3202030",
+  "baselineRepoCommit": "45e1eae3270ff9b89a26eb19ea69618ad03099b5",
+  "repo": {
+    "url": "https://github.com/HalenseWu/-mod",
+    "branch": "main",
+    "description": "《龙胤立志传》南境扩展地图 Mod：在原版地图下方新增 41 处城镇与门派、南楚/十三行/血影楼三大势力、42 位新特殊人物、100 门南楚功法与全新南国主线；含完整通用移植包与一键安装器。",
+    "topics": ["game-mod", "longyin", "map-expansion", "melonloader", "single-player", "steam", "unity", "wuxia"]
+  },
+  "release": {
+    "tag": "v3.13.4",
+    "id": 504317019,
+    "url": "https://github.com/HalenseWu/-mod/releases/tag/v3.13.4",
+    "latestUrl": "https://github.com/HalenseWu/-mod/releases/latest",
+    "assets": [
+      {
+        "name": "LongYin_SouthExpansion_v3.13.4_Portable.zip",
+        "bytes": 337352101,
+        "sha256": "88D53E3DF4A4A4F5C50D1F52D3DEA9A2DF3C29B4967826994887855FDE32CE75",
+        "use": "完整通用移植包（运行/安装；也用于生成 MelonLoader/WuMing 环境）"
+      },
+      {
+        "name": "LongYin_SouthExpansion_v3.13.4_Portable.zip.sha256",
+        "bytes": 110,
+        "sha256": null,
+        "use": "移植包 SHA-256 校验"
+      },
+      {
+        "name": "LongYin_Source_Assets_v3.13.4.zip",
+        "bytes": 185966916,
+        "sha256": "9B14FC70D425D277E89FC194D4D69363E3A35162F4C3E4708CBFB2E04712BFD7",
+        "use": "源码构建素材（south_extension.png 174,174,389 B、quicktravel_south_extension.png 11,391,555 B 等）"
+      },
+      {
+        "name": "LongYin_v3.13.4_Intro_1080p.mp4",
+        "bytes": 217511419,
+        "sha256": "20900459179107F63EC696E2E45F72D7B8B028D1AFB8892ABA182F7D8F7F0187",
+        "use": "B 站介绍视频（5:39.93，1080p30，中文硬字幕，AI 旁白，原创配乐）"
+      },
+      {
+        "name": "LongYin_v3.13.4_Cover.jpg",
+        "bytes": 572764,
+        "sha256": "3F5A208D6E7E7691237445B12FA3358E79076E6F536A99D32D33E89366944BB6",
+        "use": "视频封面（1920×1080）"
+      },
+      {
+        "name": "LongYin_DevHandoff_v3.13.4.zip",
+        "bytes": null,
+        "sha256": null,
+        "use": "本次换机交接包；大小/SHA-256 见 Release 的 .sha256 与 交付\\换机交接_交付信息.txt"
+      }
+    ]
+  },
+  "hashes": {
+    "dragonMapExpansionDll": {
+      "bytes": 186983936,
+      "sha256": "4BC35B1A415691E08F6AE8E0B5AF7D6F1E0934C40985F1FF9A2DD424D97637BC"
+    },
+    "gameAssemblyDll": {
+      "bytes": 33790976,
+      "sha256": "AE5D88363F8A32DE32A6D387FB2815BFE20F95036CDE9578C564227858ECA079"
+    },
+    "gameExe": {
+      "bytes": 887880,
+      "sha256": "B195BB18DBA1E819C6C7E3AB339E8D6C03C53D9DBC94267A3DEC85DA231EE2CC"
+    },
+    "mapV27ProbeDll": {
+      "bytes": 229376,
+      "sha256": "3F8BC732A432440FD04AFBAACA7A9E7774B6B86019D066673ED4571DDA62D4E0"
+    },
+    "melonLoaderVersion": "0.7.4.2596",
+    "wuMingVersion": "0.3.6",
+    "dotnetRuntimeVersion": "6.0.8"
+  },
+  "oldMachine": {
+    "workspace": "E:\\AI\\longyinlizhizhuan_emingzidongqingchu",
+    "productionDir": "F:\\SteamLibrary\\steamapps\\common\\LongYinLiZhiZhuan",
+    "testCopy": "F:\\LongYin_TestTask",
+    "productionStatus": "v3.13.4 installed; mod.json 3.13.4; backups kept",
+    "productionLatestLog": "MelonLoader\\Logs\\2026-12-31_21-22-25.log",
+    "productionLatestLogObserved": "DragonMapExpansion v3.13.4; ExpandedMapEnabled current=True; SeqHero heroes=1 [XiongChu]; 0 ERROR / 0 Exception",
+    "productionSavesLastWrite": "2027-01-01 00:17–00:22 (SaveSlot1/2/0; user's latest progress; do not overwrite)",
+    "testCopyStatus": "installed from final extracted Release on 2026-12-30; v3.13.4; no probe currently deployed",
+    "bilibili": "video generated and uploaded to GitHub Release; not yet uploaded to Bilibili; no Bilibili link in repo as of 2027-01-01"
+  },
+  "handoffBundle": {
+    "name": "LongYin_DevHandoff_v3.13.4.zip",
+    "extractTo": "new workspace root (e.g. D:\\AI\\longyinlizhizhuan_emingzidongqingchu)",
+    "included": [
+      "README_START_HERE.md",
+      "换机开发说明_v3.13.4.md",
+      "新电脑开工提示词_v3.13.4.md",
+      "HANDOFF_STATE.json",
+      "HANDOFF_MANIFEST_SHA256.csv",
+      "tools\\DragonMapExpansionNext (source + csproj + small assets; no 174MB south_extension.png)",
+      "tools\\portable_full",
+      "tools\\build_portable_v3134.ps1",
+      "tools\\handoff",
+      "analysis\\tools\\MapV27Probe",
+      "analysis\\v3131_evidence..v3134_evidence",
+      "analysis\\video_work (scripts/json/ass/srt/release body; no TTS/wav/mp4)",
+      "docs\\, 交付\\ (docs + release/video metadata, no zip/mp4)"
+    ],
+    "notIncluded": [
+      "game body / GameAssembly.dll / saves",
+      "LongYinCustomSpeHeroData / 白云天皮肤 Mod / other third-party mods",
+      "south_extension.png / portable zip / video mp4 / SourceAssets zip",
+      "TTS mp3 / wav / rendered video",
+      "full analysis/ (~4GB) and old test copies",
+      "GitHub token / Bilibili credentials"
+    ]
+  },
+  "verified": [
+    "v3.13.1 fast-travel exit position fix",
+    "v3.13.2 new-game map icon rebuild (120 areas / 21 inns / 260 resources)",
+    "v3.13.3 area-order canonicalization: new game fixed order; old abnormal SaveSlot2 copy migrated (0 diffs in links/inns; reload idempotent)",
+    "v3.13.4 coexistence with external SeqHeroBattle.dll: built-in disabled; BaiYunTian + XiongChu registered; Mod_51B7A001 loaded; 120-area save loaded; 0 ERROR",
+    "portable package: clean install (all frameworks/configs/UserData removed), forced portable .NET, title 0 ERROR",
+    "portable package: existing-mod detection (WuMing/skin/LongYinCustomSpeHeroData/probe/duplicate DLL), preserve/move behavior",
+    "uninstall: 13 restored items in existing-mod scenario; 25 created items removed in clean scenario",
+    "final zip: extract + Verify_Payload 1235/1235 + install via extracted bat + launch; auto-detect DryRun",
+    "production latest play session 2027-01-01: v3.13.4, 0 ERROR",
+    "2027-01-01 handoff smoke test on old test copy: deploy_probe -> 120-area save -> mapcounts 120/21/260, iconchildren Area 120 / Inn 21 / ResourcePoint 260, 0 ERROR",
+    "2027-01-01 handoff bundle reproducibility: extracted bundle manifest OK (183/183 first extract; final bundle 185/185); check_newpc 0 FAIL; after adding SourceAssets south_extension.png, dotnet build 0 errors and DLL 186,983,936 B / 4BC35B1A...D97637BC (matches v3.13.4)"
+  ],
+  "notVerified": [
+    "real other computers / different antivirus / permissions / Steam library layouts",
+    "a machine with truly no system .NET 6 (test machine had system .NET 6; portable runtime was forced with -InstallRuntime)",
+    "actual battle-scene visuals for BaiYunTian + XiongChu with the skin mod (registration/title/save/asset load tested only)",
+    "LongYinCustomSpeHeroData with a real DLL / full portrait & special-hero content compatibility (current state: 174 files, no DLL)",
+    "exhaustive third-party WuMing/Melon mod combinations",
+    "non-reversed old-save anomalies outside the v3.13.3 migration",
+    "multi-game-instance auto-detection/interactive selection beyond tested cases",
+    "Bilibili upload/publication (assistant has no user's Bilibili account)"
+  ],
+  "pending": [
+    "Bilibili upload and link-back to README.md / video/README.md",
+    "battle-scene test with 白云天皮肤 Mod + XiongChu",
+    "clean machine without .NET 6 test",
+    "LongYinCustomSpeHeroData deep compatibility",
+    "optional future feature/balance work after user specifies direction"
+  ],
+  "commands": {
+    "check": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\\handoff\\check_newpc.ps1 -Root <Root> -GameDir <GameDir>",
+    "build": "dotnet build tools\\DragonMapExpansionNext\\DragonMapExpansionNext.csproj -c Release -p:GameDir=<GameDir>",
+    "buildProbe": "dotnet build analysis\\tools\\MapV27Probe\\MapV27Probe.csproj -c Release -p:GameDir=<GameDir>",
+    "deployProbe": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\\handoff\\deploy_probe.ps1 -Root <Root> -TestGameDir <TestDir> -Force",
+    "launchTest": "Start-Process <TestDir>\\启动游戏_带Mod.bat -WorkingDirectory <TestDir>",
+    "buildStage": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\\build_portable_v3134.ps1 -StageOnly -KeepStage",
+    "buildZip": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools\\build_portable_v3134.ps1 -KeepStage",
+    "verifyPayload": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File <extracted>\\Verify_Payload.ps1"
+  },
+  "handoffDocs": {
+    "main": "换机开发说明_v3.13.4.md",
+    "startHere": "README_START_HERE.md",
+    "prompt": "新电脑开工提示词_v3.13.4.md",
+    "obsoleteDocs": [
+      "交付\\开发记录\\换机开发记录.md (2026-12-27, v3.4.0 era)",
+      "交付\\开发记录\\新电脑开工提示词.md (2026-12-27, v3.4.0 era)"
+    ]
+  }
+}

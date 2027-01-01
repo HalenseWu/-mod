@@ -161,6 +161,7 @@
 | `LongYin_SouthExpansion_v3.13.4_Portable.zip.sha256` | 移植包 SHA-256 校验 | 约 120 B |
 | `LongYin_Source_Assets_v3.13.4.zip` | 源码构建所需的 174 MB 地图底图等素材 | 177.3 MiB |
 | `LongYin_v3.13.4_Intro_1080p.mp4` | 5 分 40 秒介绍视频（1080p / 中文字幕 / 原创配乐） | 207.4 MiB |
+| `LongYin_DevHandoff_v3.13.4.zip` | **换机开发交接包**：源码、安装器脚本、测试探针、关键证据、视频脚本与文档（开发者用；普通玩家不需要） | 13.8 MiB |
 
 移植包 SHA-256（v3.13.4）：
 
@@ -305,6 +306,8 @@ Mod已加载: Mod_7A11 ... 资源数: 1014 或 1015
 ---
 
 ## 七、从源码构建
+
+> **换机 / 接手开发**：先读 [HANDOFF.md](HANDOFF.md) 与 [docs/handoff/](docs/handoff/)；从 Release 下载 `LongYin_DevHandoff_v3.13.4.zip`，解压到新工作区根目录后按 `README_START_HERE.md` 操作，并用 `docs/handoff/新电脑开工提示词_v3.13.4.md` 作为新 DSH 会话开场。交接包已自测：manifest 185/185、`check_newpc.ps1` 0 FAIL、补回 `south_extension.png` 后编译 0 错误并复现 v3.13.4 DLL 哈希。
 
 ### 7.1 仓库结构
 
